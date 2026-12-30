@@ -15,4 +15,6 @@ One page: `index.html`, with photos in `img/` and looping clips in `video/`.
 | `video/cmu.mp4` | Lunar terrain poster (built from the four Blender screenshots in `img/cmu-*.jpg`) |
 | `video/dunk.mp4`, `video/volleyball.mp4` | Off the clock |
 
-Adding `video/radar.mp4` or `video/fridge.mp4` replaces that poster's drawing with the clip.
+Adding `video/radar.mp4` replaces the radar card's drawing with the clip.
+
+The fridge card shows `models/fridge.glb`, the Fusion 360 model, in a 3D viewer.

@@ -84,7 +84,7 @@ button{font-family:inherit}
 .card:not(.open){cursor:pointer}
 .card:not(.open):hover{border-color:var(--blue);box-shadow:0 6px 22px rgba(11,37,69,.1)}
 .card:not(.open) .stats{display:none}
-#radar-tracker,#peltier-fridge{order:1}   /* the two builds that still have drawings go last */
+#radar-tracker{order:1}   /* the one build that still has a drawing goes last */
 .media{grid-area:media;position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--tint);min-width:0}
 .media img.cover{width:100%;height:100%;object-fit:cover}
 .media .more,.media figcaption{display:none}
@@ -93,6 +93,7 @@ button{font-family:inherit}
 .media .shots,.media .bp{height:100%}
 .media .bp img.cover{object-fit:contain;padding:14px}
 .media canvas,.media svg.ill{position:absolute;inset:0;width:100%;height:100%;display:block}
+.media model-viewer{position:absolute;inset:0;width:100%;height:100%;display:block;background:transparent;--poster-color:transparent;--progress-bar-color:#1463bd}
 .media.dark{background:#0b2545}
 .media.light{background:#e4eef8}
 .tag{position:absolute;left:12px;top:12px;font:500 11px/1 var(--mono);padding:6px 8px;border-radius:4px;background:rgba(255,255,255,.88);color:#0b2545;border:1px solid #cddbea}
@@ -622,27 +623,9 @@ button{font-family:inherit}
 
     <!-- FRIDGE -->
     <article class="card" id="peltier-fridge">
-      <figure class="media canvas light" data-video="video/fridge.mp4">
-        <svg class="ill" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Illustration of a Peltier refrigerator: an insulated case with a module in one wall moving heat from the cold inside to the outside">
-          <defs>
-            <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#9db4cb" stroke-width="1.6"/></pattern>
-            <marker id="hb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1463bd"/></marker>
-            <marker id="hr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e5484d"/></marker>
-          </defs>
-          <g font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#2c4058">
-            <rect x="82" y="52" width="196" height="196" rx="14" fill="url(#hatch)" stroke="#0b2545" stroke-width="1.6"/>
-            <rect x="104" y="74" width="152" height="152" rx="6" fill="#f4f9fd" stroke="#0b2545" stroke-width="1.2"/>
-            <rect x="254" y="120" width="13" height="60" fill="#55b4ff"/><rect x="267" y="120" width="13" height="60" fill="#e5484d"/>
-            <rect x="254" y="120" width="26" height="60" fill="none" stroke="#0b2545" stroke-width="1.2"/>
-            <g class="flow" stroke="#1463bd" stroke-width="1.8" fill="none" marker-end="url(#hb)"><path d="M150 118 C180 118 210 132 244 140"/><path d="M146 150 L244 150"/><path d="M150 182 C180 182 210 168 244 160"/></g>
-            <g class="flow" stroke="#e5484d" stroke-width="1.8" fill="none" marker-end="url(#hr)"><path d="M290 136 C312 130 328 120 346 108"/><path d="M290 150 L352 150"/><path d="M290 164 C312 170 328 180 346 192"/></g>
-            <text x="118" y="98">Cold side</text>
-            <text x="300" y="98" fill="#c2333a">Heat out</text>
-            <text x="180" y="268" text-anchor="middle">Insulated case</text>
-            <text x="292" y="226">Peltier module</text><line x1="274" y1="184" x2="296" y2="214" stroke="#5c7089" stroke-width="1"/>
-          </g>
-        </svg>
-        <span class="tag">Illustration</span>
+      <figure class="media canvas light">
+        <model-viewer id="fridge3d" src="models/fridge.glb" alt="3D model of the mini fridge from my Fusion 360 CAD: a dark printed case with its door open on a soda can, foam insulation inside, and two fans on an aluminum heatsink on top" auto-rotate auto-rotate-delay="0" rotation-per-second="14deg" camera-orbit="55deg 72deg 105%" shadow-intensity="1.1" shadow-softness="0.9" interaction-prompt="none" touch-action="pan-y" disable-zoom disable-pan loading="lazy"></model-viewer>
+        <span class="tag">Fusion 360 model</span>
       </figure>
       <div class="face">
         <h3>Solid-state refrigerator</h3>
@@ -763,6 +746,7 @@ button{font-family:inherit}
   </div>
 </footer>
 
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
 <script>
 (function(){
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -808,6 +792,16 @@ button{font-family:inherit}
     });
   });
   if (location.hash) fromHash();
+
+  /* ---------- fridge CAD model: spins on its own, and can be dragged once its card is open ---------- */
+  (function(){
+    var mv = document.getElementById('fridge3d'), card = mv && mv.closest('.card');
+    if (!mv) return;
+    if (reduce) mv.removeAttribute('auto-rotate');
+    function sync(){ mv.toggleAttribute('camera-controls', reduce || card.classList.contains('open')); }
+    new MutationObserver(sync).observe(card, {attributes: true, attributeFilter: ['class']});
+    sync();
+  })();
 
   /* ---------- looping project clips ----------
      Each [data-video] slot keeps its still image until the named file loads from /video.

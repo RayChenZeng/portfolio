@@ -119,7 +119,8 @@ button{font-family:inherit}
 /* open state: the card becomes a full-width case study */
 .card.open{grid-column:1/-1;grid-row:auto;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:auto 1fr auto;grid-template-areas:"media face" "media body" "extra extra";column-gap:32px;padding:24px 26px 28px;border-color:var(--blue)}
 .card.open .face{padding:0}
-.card.open .stats{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.card.open .face .stats{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.extra > .stats{padding-top:24px}
 .card.open .face h3{font-size:clamp(26px,3.4vw,34px)}
 .card.open .face .chips{margin-bottom:16px}
 .card.open .toggle{margin-top:0}
@@ -415,7 +416,7 @@ button{font-family:inherit}
 
     <!-- EMG ARMBAND -->
     <article class="card" id="emg-armband">
-      <figure class="media" data-video="video/emg.mp4" data-poster="video/emg.jpg" data-caption="Driving the TurtleBot3 around foam plates at Harvard, using only the muscles in my arm.">
+      <figure class="media" data-video="video/emg-course.mp4" data-poster="video/emg-course.jpg" data-caption="My final demonstration at Harvard, at 8× speed: steering the TurtleBot3 through an obstacle course I designed, using only the muscles in my arm.">
         <div class="shots"><img class="cover" src="img/emg-arm.jpg" width="942" height="660" alt="Ray wearing surface EMG sensors on his shoulder and forearm, wired to an Arduino strapped to his arm" style="object-position:50% 38%"></div>
         <figcaption>Surface EMG sensors and the Arduino mounted on my arm.</figcaption>
       </figure>
@@ -457,7 +458,7 @@ button{font-family:inherit}
           <h4>In the lab</h4>
           <div class="trio">
             <figure><img src="img/emg-arm.jpg" width="942" height="660" alt="Surface EMG sensors on Ray's shoulder and forearm, wired to an Arduino strapped to his arm"><figcaption class="cap">Surface EMG sensors and the Arduino mounted on my arm.</figcaption></figure>
-            <figure><img src="img/emg-arena.jpg" width="653" height="704" alt="Ray steering a TurtleBot3 around blue obstacles in a motion capture room by moving his arm"><figcaption class="cap">Steering the TurtleBot3 around obstacles.</figcaption></figure>
+            <figure><div class="vslot" data-video="video/emg.mp4" data-poster="video/emg.jpg"><img class="photo" src="video/emg.jpg" width="960" height="720" alt="Ray seated in a lab, driving a small robot between foam floor tiles with his arm"></div><figcaption class="cap">An earlier test, driving around foam plates.</figcaption></figure>
             <figure><img src="img/emg-signal.jpg" width="540" height="385" alt="Ray presenting a plot of the EMG signal over time with each flex period highlighted in red"><figcaption class="cap">A recording with each flex period marked in red.</figcaption></figure>
           </div>
           <div class="pub">

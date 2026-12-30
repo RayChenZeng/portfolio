@@ -914,7 +914,7 @@ button{font-family:inherit}
     function draw(t){
       var f = fit(cv), ctx = f.ctx, W = f.w, H = f.h, hr = hero.getBoundingClientRect(), cr = chip.getBoundingClientRect(), wr = word.getBoundingClientRect();
       var cx = cr.left - hr.left + cr.width / 2, cy = cr.top - hr.top + cr.height / 2, hs = cr.width / 2, i, n, p;
-      var band = wr.top < cr.bottom - 4 ? Math.round(wr.height / 2 + 13) : 0;     /* 0 when the name sits under the chip, on phones */
+      var band = wr.top < cr.bottom - 4 ? Math.round(wr.height * .64 + 6) : 0;     /* 0 when the name sits under the chip, on phones */
       if (!geo || geo.W !== W || geo.H !== H || Math.abs(geo.cx - cx) > .5 || Math.abs(geo.cy - cy) > .5 || Math.abs(geo.hs - hs) > .5 || geo.band !== band) build(W, H, cx, cy, hs, band);
       var dt = Math.min(.05, Math.max(0, ((t || 0) - last) / 1000)); last = t || 0;
       ctx.clearRect(0, 0, W, H);

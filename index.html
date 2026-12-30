@@ -812,27 +812,39 @@ button{font-family:inherit}
   /* ---------- looping project clips ----------
      Each [data-video] slot keeps its still image until the named file loads from /video.
      Clips are muted, loop, and only play while they are on screen. */
+  var clips = [];
+  function play(v){ if (reduce || !v.isConnected) return; var p = v.play(); if (p && p.catch) p.catch(function(){}); }
   [].forEach.call(document.querySelectorAll('[data-video]'), function(slot){
-    var v = document.createElement('video');
-    v.className = 'clip'; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'metadata';
-    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-label', 'Looping video clip');
+    var v = document.createElement('video'), shown = false;
+    v.className = 'clip'; v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.preload = 'metadata';
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', ''); v.setAttribute('aria-label', 'Looping video clip');
     if (reduce) v.controls = true;
-    v.addEventListener('error', function(){ v.remove(); });
-    v.addEventListener('loadeddata', function(){
+    function show(){
+      if (shown) return; shown = true;
       slot.classList.add('has-video');
       var cap = slot.getAttribute('data-caption'), fc = cap && slot.querySelector('figcaption');
       if (fc) fc.textContent = cap;
-      if (reduce || !('IntersectionObserver' in window)) { if (!reduce) v.play().catch(function(){}); return; }
-      new IntersectionObserver(function(es){
-        if (es[0].isIntersecting) v.play().catch(function(){}); else v.pause();
-      }, {threshold: 0.2}).observe(v);
-    });
+    }
+    v.addEventListener('error', function(){ slot.classList.remove('has-video'); v.remove(); });
+    v.addEventListener('loadeddata', show);
     var still = slot.querySelector('img'), poster = slot.getAttribute('data-poster') || (still && still.getAttribute('src'));
-    if (poster) v.poster = poster;
     if (slot.getAttribute('data-pos')) v.style.objectPosition = slot.getAttribute('data-pos');
     v.src = slot.getAttribute('data-video');
     slot.insertBefore(v, slot.firstChild);
+    /* Phones do not fetch a clip until it is told to play, so a slot with a still shows the clip's poster straight away
+       instead of waiting for data that would never arrive. */
+    if (poster){ v.poster = poster; show(); }
+    clips.push(v);
+    if (reduce) return;
+    if (!('IntersectionObserver' in window)){ v.dataset.vis = '1'; play(v); return; }
+    new IntersectionObserver(function(es){
+      if (es[0].isIntersecting){ v.dataset.vis = '1'; play(v); } else { v.dataset.vis = ''; v.pause(); }
+    }, {threshold: 0.2}).observe(slot);
   });
+  /* If the phone blocks autoplay (Low Power Mode does), the first tap anywhere starts the clips on screen. */
+  function kick(){ clips.forEach(function(v){ if (v.dataset.vis === '1' && v.paused) play(v); }); }
+  window.addEventListener('touchend', kick, {passive: true});
+  window.addEventListener('click', kick);
 
   /* ---------- shared canvas helpers ---------- */
   function fit(cv){

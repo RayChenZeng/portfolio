@@ -106,7 +106,7 @@ h1,h2,h3,h4{color:var(--ink);text-wrap:balance}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:grid;grid-template-areas:"media" "bar";grid-template-rows:auto 1fr;min-width:0;scroll-margin-top:18px;transition:transform .2s,box-shadow .2s,border-color .2s}
 .card:not(.open){cursor:pointer}
 .card:not(.open):hover{transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(11,37,69,.28);border-color:#b7cde2}
-.media{grid-area:media;position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--tint);min-width:0}
+.media{grid-area:media;position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--tint);min-width:0}
 .grid.three .media{aspect-ratio:4/3}
 .media img.cover{width:100%;height:100%;object-fit:cover}
 .media .more,.media figcaption{display:none}
@@ -176,8 +176,8 @@ h1,h2,h3,h4{color:var(--ink);text-wrap:balance}
 .story .fix b{color:var(--blue)}
 .cap{font-size:13px;color:var(--muted);margin-top:9px;line-height:1.45}
 .subs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.sub .bp{height:170px;border-radius:10px;display:grid;place-items:center;padding:10px}
-.sub .bp img{max-height:150px;width:auto}
+.sub .bp{aspect-ratio:1;border-radius:10px;display:grid;place-items:center;padding:14px}
+.sub .bp img{max-height:100%;max-width:100%;width:auto}
 .sub .k{font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-top:12px}
 .sub h5{margin:5px 0 4px;font-size:16.5px;font-weight:700;color:var(--ink)}
 .sub p{font-size:14px;line-height:1.5}
@@ -191,14 +191,27 @@ h1,h2,h3,h4{color:var(--ink);text-wrap:balance}
 .has-video > .clip{display:block}
 .media.has-video > .clip,.vslot.has-video > .clip,.sub .bp.has-video > .clip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .media.has-video > canvas,.media.has-video > svg.ill,.media.has-video > .tag,.media.has-video > .act{display:none}
-.card.open .media.has-video > .clip{position:static;height:auto;max-height:560px;object-fit:contain;border-radius:10px}
+.card.open .media.has-video > .clip{position:static;display:block;width:auto;max-width:100%;height:auto;max-height:540px;margin:0 auto;border-radius:10px}
 .card.open .media.has-video:not([data-keep-stills]) > .shots{display:none}
-.card.open .media.has-video[data-keep-stills] > .shots{margin-top:10px}
+.card.open .media.has-video[data-keep-stills]{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:10px;align-items:stretch}
+.card.open .media.has-video[data-keep-stills] > .clip{width:100%;height:100%;max-height:none;object-fit:cover}
+.card.open .media.has-video[data-keep-stills] > .shots.duo{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+.card.open .media.has-video[data-keep-stills] > figcaption{grid-column:1/-1;margin-top:0}
 .card.open .media.canvas.has-video{aspect-ratio:auto;background:none;overflow:visible}
 .vslot{position:relative;border-radius:10px;overflow:hidden}
 .vslot img.photo{width:100%;height:100%;object-fit:cover}
 .sub .bp{position:relative;overflow:hidden}
-.sub .bp.has-video > img{visibility:hidden}
+.sub .bp.has-video > img{position:absolute;right:8px;bottom:8px;z-index:1;width:auto;max-width:34%;max-height:42%;background:#fff;border-radius:8px;padding:4px;mix-blend-mode:normal;box-shadow:0 2px 10px rgba(11,37,69,.25)}
+.iter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.iter.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.vt{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--tint)}
+.vt img{width:100%;height:100%;object-fit:cover}
+.vt.has-video > .clip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.it figcaption{font-size:14px;line-height:1.5;margin-top:10px}
+.it .n{font:600 11.5px/1 var(--mono);color:var(--blue);letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:5px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.trio img{border-radius:10px;width:100%}
+.pub{margin-top:22px;padding:16px 18px;background:var(--bg);border:1px solid var(--line);border-radius:10px}
 .diagram{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px}
 .diagram svg{display:block;width:100%;height:auto}
 
@@ -206,7 +219,8 @@ h1,h2,h3,h4{color:var(--ink);text-wrap:balance}
   .grid,.grid.three{grid-template-columns:1fr}
   .card.open{grid-template-columns:minmax(0,1fr);grid-template-areas:"bar" "meta" "media" "body" "extra";padding:16px 16px 22px}
   .card.open .media{margin-bottom:18px}
-  .focus,.subs,.pair{grid-template-columns:1fr}
+  .focus,.subs,.pair,.trio{grid-template-columns:1fr}
+  .iter,.iter.four{grid-template-columns:repeat(2,minmax(0,1fr))}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style>
@@ -224,7 +238,7 @@ h1,h2,h3,h4{color:var(--ink);text-wrap:balance}
 
     <!-- BROBERT -->
     <article class="card open" id="brobert">
-      <figure class="media" data-video="video/brobert.mp4" data-keep-stills>
+      <figure class="media" data-video="video/brobert.mp4" data-poster="video/brobert.jpg" data-keep-stills data-caption="Two full scoring cycles in real time: collect from the pile, drive back, lift and score. Beside it, the full CAD and the collector reaching into samples.">
         <div class="shots duo">
           <div class="bp blueprint"><img class="cover" src="img/brobert-cad.jpg" width="500" height="544" alt="Full CAD model of Brobert, a compact yellow and black competition robot with number plate 22312"></div>
           <img class="more fill" src="img/brobert-collecting.jpg" width="369" height="553" alt="Top view of Brobert's collector reaching into a pile of yellow, red and blue samples">
@@ -278,9 +292,9 @@ h1,h2,h3,h4{color:var(--ink);text-wrap:balance}
             <div>
               <div class="pics">
                 <div class="bp blueprint"><img src="img/intake-cad.jpg" width="700" height="540" alt="CAD of the intake: a purple and blue assembly with spindles at the front and a servo linkage on top"></div>
-                <div class="vslot" data-video="video/brobert-intake.mp4"><img class="photo" src="img/intake-built.jpg" width="408" height="452" alt="The built collector, showing the bevel gears that drive the front spindles"></div>
+                <div class="vslot" data-video="video/brobert-intake.mp4" data-poster="video/brobert-intake.jpg"><img class="photo" src="img/intake-built.jpg" width="408" height="452" alt="The built collector, showing the bevel gears that drive the front spindles"></div>
               </div>
-              <p class="cap">CAD and the built collector, with the bevel gears at the bottom.</p>
+              <p class="cap">CAD, and the final collector taking a sample.</p>
             </div>
             <div class="story">
               <p><b>How it collects.</b> Bevel gears put powered spindles at the very front, so it collects from any direction, even under defense. An over-center linkage hinges it down and locks it when raised.</p>
@@ -290,11 +304,20 @@ h1,h2,h3,h4{color:var(--ink);text-wrap:balance}
           </div>
         </div>
         <div class="block">
+          <p class="eyebrow">Iterations</p>
+          <h4>How the collector got there</h4>
+          <div class="iter">
+            <figure class="it"><div class="vt" data-video="video/brobert-proto1.mp4"><img src="video/brobert-proto1.jpg" width="720" height="720" alt="A small wooden frame with rubber rollers pulling in a yellow sample"></div><figcaption><span class="n">First prototype</span>Made with just rubber and wood, to prove the rollers could pull a sample in.</figcaption></figure>
+            <figure class="it"><div class="vt" data-video="video/brobert-proto2.mp4"><img src="video/brobert-proto2.jpg" width="720" height="720" alt="A later wooden prototype with a motor and controller, held over a yellow sample"></div><figcaption><span class="n">Wooden prototype</span>A powered wooden version, tested by hand on a sample.</figcaption></figure>
+            <figure class="it"><div class="vt" data-video="video/brobert-early.mp4"><img src="video/brobert-early.jpg" width="720" height="720" alt="An early clear-plate robot extending its collector toward a blue sample"></div><figcaption><span class="n">Early robot</span>An earlier version on the robot, extending out to collect.</figcaption></figure>
+          </div>
+        </div>
+        <div class="block">
           <p class="eyebrow">The rest of the robot</p>
           <div class="subs">
             <div class="sub"><div class="bp blueprint"><img src="img/slides-cad.jpg" width="388" height="315" alt="CAD of two sets of stacked horizontal linear slides with a scissor-style wire lift"></div><p class="k">Extension</p><h5>Horizontal linear slides</h5><p>Two sets of stacked linear slides carry the collector out. A butterfly lift manages the wiring.</p></div>
-            <div class="sub"><div class="bp blueprint"><img src="img/lift-cad.jpg" width="331" height="314" alt="CAD of the vertical lift with its 270 degree arm and grabber"></div><p class="k">Scoring</p><h5>Lift and 270° arm</h5><p>A lift on linear slides reaches the 4 ft buckets. A 270° arm moves each sample from collector to depositor.</p></div>
-            <div class="sub"><div class="bp blueprint" data-video="video/brobert-hang.mp4"><img src="img/hang-cad.jpg" width="166" height="315" alt="CAD of the tall hook and winch used to hang the robot"></div><p class="k">Hang</p><h5>Winch and hook</h5><p>A hook and winch suspend the robot from a rung 3 ft above the ground.</p></div>
+            <div class="sub"><div class="bp blueprint" data-video="video/brobert-lift.mp4" data-poster="video/brobert-lift.jpg"><img src="img/lift-cad.jpg" width="331" height="314" alt="CAD of the vertical lift with its 270 degree arm and grabber"></div><p class="k">Scoring</p><h5>Lift and 270° arm</h5><p>A lift on linear slides reaches the 4 ft buckets. A 270° arm moves each sample from collector to depositor.</p></div>
+            <div class="sub"><div class="bp blueprint" data-video="video/brobert-hang.mp4" data-poster="video/brobert-hang.jpg"><img src="img/hang-cad.jpg" width="166" height="315" alt="CAD of the tall hook and winch used to hang the robot"></div><p class="k">Hang</p><h5>Winch and hook</h5><p>A hook and winch suspend the robot from a rung 3 ft above the ground.</p></div>
           </div>
         </div>
       </div>
@@ -302,7 +325,7 @@ h1,h2,h3,h4{color:var(--ink);text-wrap:balance}
 
     <!-- EMG ARMBAND -->
     <article class="card" id="emg-armband">
-      <figure class="media" data-video="video/emg.mp4">
+      <figure class="media" data-video="video/emg.mp4" data-poster="video/emg.jpg" data-caption="Driving the TurtleBot3 around foam plates at Harvard, using only the muscles in my arm.">
         <div class="shots"><img class="cover" src="img/emg-arm.jpg" width="942" height="660" alt="Ray wearing surface EMG sensors on his shoulder and forearm, wired to an Arduino strapped to his arm" style="object-position:50% 38%"></div>
         <figcaption>Surface EMG sensors and the Arduino mounted on my arm.</figcaption>
       </figure>
@@ -349,16 +372,16 @@ h1,h2,h3,h4{color:var(--ink);text-wrap:balance}
         </div>
         <div class="block">
           <p class="eyebrow">In the lab</p>
-          <div class="pair">
+          <div class="trio">
+            <figure><img src="img/emg-arm.jpg" width="942" height="660" alt="Surface EMG sensors on Ray's shoulder and forearm, wired to an Arduino strapped to his arm"><figcaption class="cap">Surface EMG sensors and the Arduino mounted on my arm.</figcaption></figure>
             <figure><img src="img/emg-arena.jpg" width="653" height="704" alt="Ray steering a TurtleBot3 around blue obstacles in a motion capture room by moving his arm"><figcaption class="cap">Steering the TurtleBot3 around obstacles.</figcaption></figure>
-            <figure><img src="img/emg-signal.jpg" width="540" height="385" alt="Ray presenting a plot of the EMG signal over time with each flex period highlighted in red"><figcaption class="cap">A recording with each flex period marked in red.</figcaption>
-              <div style="margin-top:18px">
-                <p class="eyebrow" style="color:var(--muted);font-size:11.5px">Publication</p>
-                <p style="font-size:15px;color:var(--ink);font-weight:600;line-height:1.45">“Integrating TurtleBot, EMG, and AI for Experiential Robotics Learning Among High School and First-Year Students.”</p>
-                <p style="font-size:14px;margin-top:4px">R. Zeng, J. Wang, N. Li. ASEE Annual Conference, 2026. First author.</p>
-                <div class="linkrow"><a class="btn" href="https://nemo.asee.org/public/conferences/374/papers/53088/view">Read the paper</a></div>
-              </div>
-            </figure>
+            <figure><img src="img/emg-signal.jpg" width="540" height="385" alt="Ray presenting a plot of the EMG signal over time with each flex period highlighted in red"><figcaption class="cap">A recording with each flex period marked in red.</figcaption></figure>
+          </div>
+          <div class="pub">
+            <p class="eyebrow" style="color:var(--muted);font-size:11.5px">Publication</p>
+            <p style="font-size:15.5px;color:var(--ink);font-weight:600;line-height:1.45">“Integrating TurtleBot, EMG, and AI for Experiential Robotics Learning Among High School and First-Year Students.”</p>
+            <p style="font-size:14px;margin-top:4px">R. Zeng, J. Wang, N. Li. ASEE Annual Conference, 2026. First author.</p>
+            <div class="linkrow"><a class="btn" href="https://nemo.asee.org/public/conferences/374/papers/53088/view">Read the paper</a></div>
           </div>
         </div>
       </div>
@@ -366,7 +389,7 @@ h1,h2,h3,h4{color:var(--ink);text-wrap:balance}
 
     <!-- MAGNETIC CLIMBER -->
     <article class="card" id="magnetic-climber">
-      <figure class="media" data-video="video/climber.mp4">
+      <figure class="media" data-video="video/climber.mp4" data-poster="video/climber.jpg" data-pos="50% 78%" data-caption="The final magnetic climb: drive up to the rail, attach, and lift the whole robot off the floor.">
         <div class="shots"><img class="cover" src="img/climber.jpg" width="1109" height="961" alt="A black competition robot holding itself off the floor on a blue steel rail, clamped on by a silver aluminum mechanism" style="object-position:50% 62%"></div>
         <figcaption>The robot holding itself off the floor. My climbing mechanism is the silver aluminum on the left, the only aluminum on the robot.</figcaption>
       </figure>
@@ -400,6 +423,16 @@ h1,h2,h3,h4{color:var(--ink);text-wrap:balance}
             <div class="stat"><b>10</b><span>high-strength magnets in the array</span></div>
             <div class="stat"><b>6 ft</b><span>vertical climb with a 135 lb robot</span></div>
             <div class="stat"><b>1 of 2</b><span>magnetic climbers among 3,700+ teams</span></div>
+          </div>
+        </div>
+        <div class="block">
+          <p class="eyebrow">Iterations</p>
+          <h4>How it got there</h4>
+          <div class="iter four">
+            <figure class="it"><div class="vt" data-video="video/climber-v1.mp4"><img src="video/climber-v1.jpg" width="720" height="720" alt="The first version of the climbing mechanism gripping a blue rail during a test"></div><figcaption><span class="n">First version</span>The first mechanism on the rail. It failed this test.</figcaption></figure>
+            <figure class="it"><div class="vt" data-video="video/climber-cad.mp4"><img src="video/climber-cad.jpg" width="720" height="720" alt="A CAD animation of the robot climbing a vertical rail"></div><figcaption><span class="n">CAD concept</span>The idea in CAD: how the robot travels up the rail.</figcaption></figure>
+            <figure class="it"><div class="vt" data-video="video/climber-drill.mp4"><img src="video/climber-drill.jpg" width="720" height="720" alt="Two students driving a test rig up a truss with hand drills"></div><figcaption><span class="n">Drill test</span>A real-world test of the motion, driven with hand drills.</figcaption></figure>
+            <figure class="it"><div class="vt"><img src="img/climber.jpg" width="1109" height="961" alt="The finished robot holding itself off the floor on the blue rail"></div><figcaption><span class="n">Final</span>Holding itself off the floor. My mechanism is the silver aluminum on the left, the only aluminum on the robot.</figcaption></figure>
           </div>
         </div>
         <div class="block">
@@ -746,12 +779,16 @@ h1,h2,h3,h4{color:var(--ink);text-wrap:balance}
     v.addEventListener('error', function(){ v.remove(); });
     v.addEventListener('loadeddata', function(){
       slot.classList.add('has-video');
+      var cap = slot.getAttribute('data-caption'), fc = cap && slot.querySelector('figcaption');
+      if (fc) fc.textContent = cap;
       if (reduce || !('IntersectionObserver' in window)) { if (!reduce) v.play().catch(function(){}); return; }
       new IntersectionObserver(function(es){
         if (es[0].isIntersecting) v.play().catch(function(){}); else v.pause();
       }, {threshold: 0.2}).observe(v);
     });
-    var still = slot.querySelector('img'); if (still) v.poster = still.getAttribute('src');
+    var still = slot.querySelector('img'), poster = slot.getAttribute('data-poster') || (still && still.getAttribute('src'));
+    if (poster) v.poster = poster;
+    if (slot.getAttribute('data-pos')) v.style.objectPosition = slot.getAttribute('data-pos');
     v.src = slot.getAttribute('data-video');
     slot.insertBefore(v, slot.firstChild);
   });

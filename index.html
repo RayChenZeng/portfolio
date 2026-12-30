@@ -231,6 +231,7 @@ button{font-family:inherit}
 
 /* off the clock */
 .off{display:grid;grid-template-columns:minmax(0,300px) repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
+.off3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
 .tile{border-radius:12px;overflow:hidden;min-width:0}
 .tile.vid{position:relative;background:#0b2545}
 .tile.vid .vt{aspect-ratio:4/5;border-radius:0}
@@ -242,7 +243,7 @@ button{font-family:inherit}
 .nums li{display:grid;grid-template-columns:5.2rem minmax(0,1fr);align-items:baseline;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.4}
 .nums b{font:600 27px/1 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}
 .tile.note h3{font:600 23px/1.2 var(--serif);margin-bottom:8px}
-.tile.note p{font-size:15.5px}
+.tile.note p{font-size:15.5px;margin-bottom:18px}
 
 /* footer */
 .foot{margin-top:60px;background:#0b2545;border-top:3px solid var(--pad);color:#c9d8ea;font-size:14px}
@@ -262,7 +263,7 @@ button{font-family:inherit}
   .grid{grid-template-columns:1fr}
   .card.open{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"media" "face" "body" "extra";padding:16px 16px 22px}
   .card.open .media{margin-bottom:18px}
-  .focus,.subs,.trio,.press,.off{grid-template-columns:1fr}
+  .focus,.subs,.trio,.press,.off,.off3{grid-template-columns:1fr}
   .clipping{max-width:340px}
   .iter,.iter.four,.iter.five{grid-template-columns:repeat(2,minmax(0,1fr))}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -669,7 +670,7 @@ button{font-family:inherit}
     <div>
       <p class="paper"><b>Pittsburgh Post-Gazette</b>June 21, 2025</p>
       <h2 id="h-press">With their robot 'Brobert,' these North Allegheny students are prepping for an international competition</h2>
-      <p class="dek">A feature on our four-person team and Brobert before the Maryland Tech Invitational, where it was one of 40 robots invited from around the world.</p>
+      <p class="dek">A front-page feature on our four-person team and Brobert before the Maryland Tech Invitational, where it was one of 40 robots invited from around the world.</p>
       <div class="linkrow"><a class="btn" href="https://www.post-gazette.com/business/tech-news/2025/06/21/maryland-technology-invitational-north-allegheny/stories/202506170006/">Read the article</a><a class="btn ghost" href="#brobert">See the robot</a></div>
       <p class="also">Brobert's intake was also featured by FUN Robotics Network in an FTC Snapshot: <a href="https://www.youtube.com/shorts/nsgedNzBrHw">Omni Spindle Intake, 22312 BrainSTEM</a>.</p>
     </div>
@@ -738,7 +739,12 @@ button{font-family:inherit}
   <div class="off">
     <figure class="tile vid"><div class="vt" data-video="video/dunk.mp4"><img src="video/dunk.jpg" width="720" height="900" alt="Ray dunking a basketball on an outdoor court"></div><figcaption><b>Basketball</b>That's me dunking, on the left.</figcaption></figure>
     <figure class="tile vid fill"><div class="vt" data-video="video/volleyball.mp4"><img src="video/volleyball.jpg" width="800" height="640" alt="Ray jumping above the net to spike a volleyball over two blockers"></div><figcaption><b>Volleyball</b>That's me spiking. Pennsylvania State Champion, varsity boys volleyball.</figcaption></figure>
-    <div class="tile note"><h3>Mentoring</h3><p>Volunteer with BrainSTEM Robotics.</p><ul class="nums"><li><b>33</b>students mentored at robotics camps</li><li><b>200+</b>students taught</li><li><b>500+</b>FIRST LEGO League students refereed</li></ul></div>
+    <div class="tile note"><h3>Mentoring</h3><p>Volunteer with BrainSTEM Robotics. Congressional Award Bronze Certificate.</p><ul class="nums"><li><b>33</b>students mentored at robotics camps</li><li><b>200+</b>students taught</li><li><b>500+</b>FIRST LEGO League students refereed</li></ul></div>
+  </div>
+  <div class="off3">
+    <div class="tile note"><h3>Singing</h3><p>I sing a cappella at Rice. Before that I founded a community a cappella group, The Jimmy's, where I sang and beatboxed, and I performed the national anthem at international robotics events.</p></div>
+    <div class="tile note"><h3>Speed typing</h3><p>Internationally ranked on Monkeytype.</p><ul class="nums"><li><b>#12</b>fastest typing speed on Monkeytype's global ranking</li><li><b>300+</b>words per minute, one of 15 people to reach it at the time</li></ul></div>
+    <div class="tile note"><h3>Coaching</h3><p>I founded ELEVATE Volleyball, a free training group, and was its head coach.</p><ul class="nums"><li><b>10+</b>local newcomers coached into club athletes</li><li><b>6</b>moved on to top club programs</li></ul></div>
   </div>
 </section>
 

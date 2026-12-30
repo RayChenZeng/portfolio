@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ray Zeng portfolio</title>
+<meta name="claude:search" content="Personal engineering portfolio site for Ray Zeng, a Rice University student who builds robot hardware. One page with a hero, expandable project cards for a competition robot, a muscle-controlled EMG armband and a magnetic climber, plus smaller builds, tools, a paper and awards. Light blue and white with navy type, a live EMG trace and small interactive illustrations.">
+<meta name="theme-color" content="#0b2545">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one 1100px column on light blue; white cards that open in place into full-width case studies. Single light theme by choice. */
+:root{
+  color-scheme:light;
+  --bg:#eef5fb; --card:#ffffff; --tint:#e4eef8; --line:#d2dfec;
+  --ink:#0b2545; --text:#2c4058; --muted:#5c7089;
+  --blue:#1463bd; --sky:#55b4ff; --flex:#e5484d;
+  --display:"Hanken Grotesk","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.55 var(--display);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--blue);text-underline-offset:3px;text-decoration-thickness:1px}
+h1,h2,h3,h4,p,figure,ul{margin:0}
+h1,h2,h3,h4{color:var(--ink);text-wrap:balance}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+[hidden]{display:none!important}
+.wrap{max-width:1148px;margin:0 auto;padding-left:24px;padding-right:24px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;z-index:5}
+.skip:focus{left:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to content</a>
+
+<style>
+.hero{padding-top:56px;padding-bottom:30px}
+.hero-top{display:grid;grid-template-columns:150px minmax(0,1fr);gap:26px;align-items:start}
+.avatar{width:150px;height:150px;border-radius:50%;background:#fff;border:1px solid var(--line);box-shadow:0 0 0 5px #fff,0 0 0 6px var(--line);overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover;transform:scale(1.04)}
+.hero h1{font-size:clamp(46px,7.2vw,74px);font-weight:800;letter-spacing:-.028em;line-height:1;margin:-4px 0 16px}
+.fact{font-size:17px;color:var(--muted);line-height:1.45}
+.fact b{color:var(--ink);font-weight:700}
+.fact.sm{font-size:14.5px;margin-top:7px}
+.fact a{color:var(--blue)}
+.intro{font-size:clamp(19px,2.1vw,23px);line-height:1.45;color:var(--ink);font-weight:500;max-width:30em;margin-top:26px}
+.pills{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.pill{display:inline-flex;align-items:center;padding:8px 20px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink);font-weight:700;font-size:15.5px;text-decoration:none;box-shadow:0 1px 2px rgba(11,37,69,.06);transition:transform .15s,box-shadow .15s,border-color .15s}
+.pill:hover{transform:translateY(-1px);border-color:#a9c3dc;box-shadow:0 4px 12px rgba(11,37,69,.1)}
+.trace{margin-top:40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative}
+.trace canvas{display:block;width:100%;height:74px;cursor:pointer;touch-action:none}
+.trace-note{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 16px;padding-top:9px;font:500 11.5px/1.4 var(--mono);color:var(--muted);letter-spacing:.02em}
+.trace-note i{display:inline-block;width:10px;height:10px;background:rgba(229,72,77,.22);border:1px solid rgba(229,72,77,.5);margin-right:6px;vertical-align:-1px;border-radius:2px}
+.flexbtn{font:600 11.5px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}
+.flexbtn:hover{border-color:#a9c3dc}
+.flexbtn.on{background:var(--flex);border-color:var(--flex);color:#fff}
+@media (max-width:640px){
+  .hero{padding-top:34px}
+  .hero-top{grid-template-columns:1fr;gap:18px}
+  .avatar{width:104px;height:104px}
+}
+</style>
+<header class="hero wrap">
+  <div class="hero-top">
+    <div class="avatar"><img src="img/avatar.jpg" alt="CAD render of Brobert, Ray's competition robot, with number plate 22312"></div>
+    <div>
+      <h1>Ray Zeng</h1>
+      <p class="fact"><b>Rice University</b>, Houston, TX · expected May 2029 graduation</p>
+      <p class="fact sm">Research with <b>Na Li</b> at <a href="https://seas.harvard.edu/">Harvard SEAS</a> and with the <b>AirLab</b> at <a href="https://theairlab.org/">Carnegie Mellon's Robotics Institute</a></p>
+      <p class="fact sm">National Merit Finalist · Presidential Scholar Candidate</p>
+      <p class="intro">I design, machine and wire robots myself, from a state-champion competition robot to an armband that steers a robot by muscle.</p>
+      <nav class="pills" aria-label="Contact and links">
+        <a class="pill" href="mailto:rcz1@rice.edu">Email</a>
+        <a class="pill" href="https://www.linkedin.com/in/ray-chen-zeng-45b121378">LinkedIn</a>
+        <a class="pill" href="https://nemo.asee.org/public/conferences/374/papers/53088/view">Paper</a>
+        <a class="pill" href="https://drive.google.com/file/d/1LkPv4Vf-ANr7WqdJXMcBG3RsPQRy8uXK/view">Portfolio PDF</a>
+      </nav>
+    </div>
+  </div>
+  <div class="trace">
+    <canvas id="emg" aria-label="Animated illustration of an EMG signal with flex periods shaded" role="img"></canvas>
+  </div>
+  <div class="trace-note">
+    <span><i></i>Simulated EMG trace, like the armband's signal. Flex periods are shaded.</span>
+    <button class="flexbtn" id="flexbtn" type="button">Hold to flex</button>
+  </div>
+</header>
+
+<main id="main-content">
+
+<style>
+.section{padding-top:44px;padding-bottom:26px}
+.section + .section{border-top:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,280px);gap:12px 40px;align-items:end;margin-bottom:26px}
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.sec-head h2{font-size:clamp(30px,4vw,38px);font-weight:800;letter-spacing:-.022em;line-height:1.1}
+.sec-head .aside{font-size:14.5px;color:var(--muted);line-height:1.6}
+@media (max-width:700px){.sec-head{grid-template-columns:1fr}}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;grid-auto-flow:dense}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:grid;grid-template-areas:"media" "bar";grid-template-rows:auto 1fr;min-width:0;scroll-margin-top:18px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.card:not(.open){cursor:pointer}
+.card:not(.open):hover{transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(11,37,69,.28);border-color:#b7cde2}
+.media{grid-area:media;position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--tint);min-width:0}
+.grid.three .media{aspect-ratio:4/3}
+.media img.cover{width:100%;height:100%;object-fit:cover}
+.media .more,.media figcaption{display:none}
+.blueprint{background-color:#eaf2fa;background-image:linear-gradient(rgba(20,99,189,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(20,99,189,.09) 1px,transparent 1px);background-size:22px 22px;background-position:center}
+.blueprint img{mix-blend-mode:multiply}
+.media .shots,.media .bp{height:100%}
+.media .bp img.cover{object-fit:contain;padding:14px}
+.media canvas,.media svg.ill{position:absolute;inset:0;width:100%;height:100%;display:block}
+.media.dark{background:var(--ink)}
+.tag{position:absolute;left:12px;top:12px;font:600 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:6px 8px;border-radius:6px;background:rgba(255,255,255,.86);color:var(--ink);border:1px solid var(--line)}
+.media.dark .tag{background:rgba(11,37,69,.7);color:#cfe6ff;border-color:rgba(140,190,240,.35)}
+.act{position:absolute;right:12px;bottom:12px;font:600 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:8px 11px;border-radius:999px;background:#fff;color:var(--ink);border:1px solid var(--line);cursor:pointer}
+.act:hover{border-color:#a9c3dc}
+.bar{grid-area:bar;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:18px 20px 18px}
+.bar h3{font-size:23px;font-weight:800;letter-spacing:-.015em;line-height:1.2}
+.grid.three .card:not(.open) .bar h3{font-size:20px}
+.tags{font-size:13.5px;color:var(--muted);margin-top:4px}
+.toggle{flex:none;width:36px;height:36px;border-radius:9px;border:0;background:var(--tint);color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:background .15s}
+.toggle:hover{background:#d5e5f4}
+.toggle svg{transition:transform .25s}
+.card.open .toggle svg{transform:rotate(45deg)}
+
+/* open state: the card becomes a full-width case study */
+.card.open{grid-column:1/-1;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"bar bar" "meta meta" "body media" "extra extra";column-gap:30px;padding:20px 24px 26px;border-top:3px solid var(--sky);box-shadow:0 18px 40px -22px rgba(11,37,69,.3)}
+.card.open .bar{padding:0;align-items:flex-start}
+.card.open .bar h3{font-size:clamp(26px,3.4vw,32px)}
+.meta{grid-area:meta;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;font-size:14px;color:var(--muted);margin:12px 0 18px}
+.meta b{color:var(--ink)}
+.chip{display:inline-block;background:var(--tint);color:var(--ink);font-size:13px;font-weight:500;padding:4px 9px;border-radius:6px}
+.body{grid-area:body;min-width:0}
+.body .lead{font-size:17.5px;color:var(--ink);line-height:1.5;margin-bottom:14px}
+.body h4{font-size:15.5px;font-weight:700;margin:14px 0 3px}
+.body p{max-width:34em}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.card.open .media{aspect-ratio:auto;background:none;overflow:visible;align-self:start}
+.card.open .media.canvas{aspect-ratio:16/11;border-radius:10px;overflow:hidden}
+.card.open .media.dark{background:var(--ink)}
+.card.open .media.canvas.light{background:var(--tint)}
+.card.open .media img.cover,.card.open .media .more{display:block;width:100%;height:auto;object-fit:contain;padding:0;border-radius:10px}
+.card.open .media figcaption{display:block;font-size:13px;color:var(--muted);margin-top:9px;line-height:1.45}
+.card.open .media .shots{display:grid;gap:10px;height:auto}
+.card.open .media .bp{height:auto;padding:10px;border-radius:10px;display:grid;place-items:center}
+.card.open .media .bp img.cover{border-radius:0}
+.card.open .media img.fill{height:100%;min-height:0;object-fit:cover}
+.card.open .media .shots.duo{grid-template-columns:.92fr .667fr}
+.extra{grid-area:extra;border-top:1px solid var(--line);margin-top:24px;padding-top:6px;min-width:0}
+.block{padding-top:20px}
+.block > .eyebrow{color:var(--muted);letter-spacing:.12em;font-size:11.5px}
+.block > h4{font-size:20px;font-weight:800;letter-spacing:-.012em;margin-bottom:14px}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 22px}
+.stat b{display:block;font-size:clamp(24px,3vw,30px);font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted);line-height:1.4;display:block;margin-top:2px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.step{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px;position:relative}
+.step .n{font:600 11.5px/1 var(--mono);color:var(--blue);letter-spacing:.06em}
+.step h5{margin:8px 0 4px;font-size:16px;font-weight:700;color:var(--ink)}
+.step p{font-size:14px;line-height:1.5}
+.focus{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}
+.focus .pics{display:grid;grid-template-columns:1.3fr .9fr;gap:10px;align-items:stretch}
+.focus .pics > div{border-radius:10px;overflow:hidden}
+.focus .pics .bp{display:grid;place-items:center;padding:8px}
+.focus .pics img.photo{width:100%;height:100%;object-fit:cover}
+.story p{margin-bottom:11px;font-size:15.5px}
+.story b{color:var(--ink)}
+.story .fail b{color:#c2333a}
+.story .fix b{color:var(--blue)}
+.cap{font-size:13px;color:var(--muted);margin-top:9px;line-height:1.45}
+.subs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.sub .bp{height:170px;border-radius:10px;display:grid;place-items:center;padding:10px}
+.sub .bp img{max-height:150px;width:auto}
+.sub .k{font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-top:12px}
+.sub h5{margin:5px 0 4px;font-size:16.5px;font-weight:700;color:var(--ink)}
+.sub p{font-size:14px;line-height:1.5}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.pair img{border-radius:10px;width:100%}
+.linkrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;padding:10px 20px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;font-size:14.5px;text-decoration:none;transition:background .15s,transform .15s}
+.btn:hover{background:#12356a;transform:translateY(-1px)}
+/* looping clips: a slot shows its still until video/<name>.mp4 exists, then the clip takes over */
+.clip{display:none;background:#0b2545}
+.has-video > .clip{display:block}
+.media.has-video > .clip,.vslot.has-video > .clip,.sub .bp.has-video > .clip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.media.has-video > canvas,.media.has-video > svg.ill,.media.has-video > .tag,.media.has-video > .act{display:none}
+.card.open .media.has-video > .clip{position:static;height:auto;max-height:560px;object-fit:contain;border-radius:10px}
+.card.open .media.has-video:not([data-keep-stills]) > .shots{display:none}
+.card.open .media.has-video[data-keep-stills] > .shots{margin-top:10px}
+.card.open .media.canvas.has-video{aspect-ratio:auto;background:none;overflow:visible}
+.vslot{position:relative;border-radius:10px;overflow:hidden}
+.vslot img.photo{width:100%;height:100%;object-fit:cover}
+.sub .bp{position:relative;overflow:hidden}
+.sub .bp.has-video > img{visibility:hidden}
+.diagram{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px}
+.diagram svg{display:block;width:100%;height:auto}
+
+@media (max-width:860px){
+  .grid,.grid.three{grid-template-columns:1fr}
+  .card.open{grid-template-columns:minmax(0,1fr);grid-template-areas:"bar" "meta" "media" "body" "extra";padding:16px 16px 22px}
+  .card.open .media{margin-bottom:18px}
+  .focus,.subs,.pair{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+
+<section class="section wrap" id="robotics" aria-labelledby="h-robotics">
+  <div class="sec-head">
+    <div>
+      <p class="eyebrow">Three selected projects</p>
+      <h2 id="h-robotics">Robotics</h2>
+    </div>
+    <p class="aside">Mechanisms, sensing and control. I designed and built the hardware for each one by hand.</p>
+  </div>
+
+  <div class="grid">
+
+    <!-- BROBERT -->
+    <article class="card open" id="brobert">
+      <figure class="media" data-video="video/brobert.mp4" data-keep-stills>
+        <div class="shots duo">
+          <div class="bp blueprint"><img class="cover" src="img/brobert-cad.jpg" width="500" height="544" alt="Full CAD model of Brobert, a compact yellow and black competition robot with number plate 22312"></div>
+          <img class="more fill" src="img/brobert-collecting.jpg" width="369" height="553" alt="Top view of Brobert's collector reaching into a pile of yellow, red and blue samples">
+        </div>
+        <figcaption>Full CAD, and the collector reaching into samples.</figcaption>
+      </figure>
+      <div class="bar">
+        <div>
+          <h3>Brobert</h3>
+          <p class="tags">Mechanical design · Manufacturing · Competition robotics</p>
+        </div>
+        <button class="toggle" type="button" aria-expanded="true" aria-label="Close Brobert details"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="meta" data-detail>
+        <span class="chip">Competition robot</span>
+        <span>2022 to 2025</span>
+        <span>FIRST Tech Challenge Team 22312, sponsored by JHU APL</span>
+        <span><b>My role</b> Team captain · All hardware</span>
+      </div>
+      <div class="body" data-detail>
+        <p class="lead">An 18 × 18 × 18 in robot that reaches out to collect colored samples, sorts them, and scores them in buckets 4 ft high.</p>
+        <h4>Problem</h4>
+        <p>Pull the right-colored samples out of a mixed pile, even with another robot playing defense, and score them 4 ft up, from a robot that has to start inside an 18 in cube.</p>
+        <h4>My contribution</h4>
+        <p>I captained a four-person team and did all of the hardware myself: design, manufacturing and build. That averaged 20 hours a week across about eight months of iteration. My three teammates wrote the software.</p>
+        <h4>Result</h4>
+        <p>Pennsylvania State Champion, with the highest score in the world at the time. Brobert finished with the #26 highest average score of 8,000+ teams and was featured in the local newspaper.</p>
+        <div class="chips"><span class="chip">Fusion 360</span><span class="chip">Mechanism design</span><span class="chip">CNC machining</span><span class="chip">Linear slides</span><span class="chip">Bevel gearing</span></div>
+      </div>
+      <div class="extra" data-detail>
+        <div class="block">
+          <div class="stats">
+            <div class="stat"><b>State champion</b><span>Pennsylvania, with the world's highest score at the time</span></div>
+            <div class="stat"><b>#26</b><span>highest average score of 8,000+ teams worldwide</span></div>
+            <div class="stat"><b>1 of 40</b><span>teams invited to the Maryland Tech Invitational</span></div>
+            <div class="stat"><b>20 hrs/wk</b><span>of design and build, for about eight months</span></div>
+          </div>
+        </div>
+        <div class="block">
+          <p class="eyebrow">One scoring cycle</p>
+          <div class="steps">
+            <div class="step"><span class="n">01</span><h5>Reach</h5><p>The slides extend and the collector grabs a sample.</p></div>
+            <div class="step"><span class="n">02</span><h5>Transfer</h5><p>The arm swings down from the lift and takes the sample from the collector.</p></div>
+            <div class="step"><span class="n">03</span><h5>Score</h5><p>It places the sample on the depositor, and the lift raises it to the bucket.</p></div>
+          </div>
+        </div>
+        <div class="block">
+          <p class="eyebrow">Design focus</p>
+          <h4>Omnidirectional spindle intake</h4>
+          <div class="focus">
+            <div>
+              <div class="pics">
+                <div class="bp blueprint"><img src="img/intake-cad.jpg" width="700" height="540" alt="CAD of the intake: a purple and blue assembly with spindles at the front and a servo linkage on top"></div>
+                <div class="vslot" data-video="video/brobert-intake.mp4"><img class="photo" src="img/intake-built.jpg" width="408" height="452" alt="The built collector, showing the bevel gears that drive the front spindles"></div>
+              </div>
+              <p class="cap">CAD and the built collector, with the bevel gears at the bottom.</p>
+            </div>
+            <div class="story">
+              <p><b>How it collects.</b> Bevel gears put powered spindles at the very front, so it collects from any direction, even under defense. An over-center linkage hinges it down and locks it when raised.</p>
+              <p class="fail"><b>What failed first.</b> The earlier intake carried every sample to the top of the robot before reading its color, so a wrong color had to travel all the way back out.</p>
+              <p class="fix"><b>The fix.</b> A servo “mini wall” now stops each sample at the front. Wrong colors eject at once, and a second sample cannot enter.</p>
+            </div>
+          </div>
+        </div>
+        <div class="block">
+          <p class="eyebrow">The rest of the robot</p>
+          <div class="subs">
+            <div class="sub"><div class="bp blueprint"><img src="img/slides-cad.jpg" width="388" height="315" alt="CAD of two sets of stacked horizontal linear slides with a scissor-style wire lift"></div><p class="k">Extension</p><h5>Horizontal linear slides</h5><p>Two sets of stacked linear slides carry the collector out. A butterfly lift manages the wiring.</p></div>
+            <div class="sub"><div class="bp blueprint"><img src="img/lift-cad.jpg" width="331" height="314" alt="CAD of the vertical lift with its 270 degree arm and grabber"></div><p class="k">Scoring</p><h5>Lift and 270° arm</h5><p>A lift on linear slides reaches the 4 ft buckets. A 270° arm moves each sample from collector to depositor.</p></div>
+            <div class="sub"><div class="bp blueprint" data-video="video/brobert-hang.mp4"><img src="img/hang-cad.jpg" width="166" height="315" alt="CAD of the tall hook and winch used to hang the robot"></div><p class="k">Hang</p><h5>Winch and hook</h5><p>A hook and winch suspend the robot from a rung 3 ft above the ground.</p></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- EMG ARMBAND -->
+    <article class="card" id="emg-armband">
+      <figure class="media" data-video="video/emg.mp4">
+        <div class="shots"><img class="cover" src="img/emg-arm.jpg" width="942" height="660" alt="Ray wearing surface EMG sensors on his shoulder and forearm, wired to an Arduino strapped to his arm" style="object-position:50% 38%"></div>
+        <figcaption>Surface EMG sensors and the Arduino mounted on my arm.</figcaption>
+      </figure>
+      <div class="bar">
+        <div>
+          <h3>Muscle-controlled armband</h3>
+          <p class="tags">EMG sensing · Machine learning · ROS 2</p>
+        </div>
+        <button class="toggle" type="button" aria-expanded="false" aria-label="Open Muscle-controlled armband details"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="meta" data-detail hidden>
+        <span class="chip">Research</span>
+        <span>April to December 2025</span>
+        <span>Harvard SEAS, mentored by Professor Na Li</span>
+        <span><b>My role</b> Independent project · First author</span>
+      </div>
+      <div class="body" data-detail hidden>
+        <p class="lead">An armband that reads muscle activity through surface electromyography (EMG) and turns it into real-time drive commands for a TurtleBot3 robot.</p>
+        <h4>Problem</h4>
+        <p>Steer a mobile robot in real time using only the electrical activity of the muscles in one arm.</p>
+        <h4>My contribution</h4>
+        <p>This was my own independent project. I built the sensing hardware and the signal processing and machine learning pipeline, and first-authored the paper.</p>
+        <h4>Result</h4>
+        <p>About 90% accuracy on shoulder motions and 81% on forearm motions, driving the robot live around obstacles. Published at the ASEE Annual Conference, 2026.</p>
+        <div class="chips"><span class="chip">MyoWare 2.0</span><span class="chip">Arduino MKR Zero</span><span class="chip">Python</span><span class="chip">SVM</span><span class="chip">ROS 2</span><span class="chip">TurtleBot3</span></div>
+      </div>
+      <div class="extra" data-detail hidden>
+        <div class="block">
+          <div class="stats">
+            <div class="stat"><b>~90%</b><span>accuracy, shoulder motion classifier</span></div>
+            <div class="stat"><b>~81%</b><span>accuracy, forearm motion classifier</span></div>
+            <div class="stat"><b>3</b><span>EMG sensors: hand, forearm and shoulder</span></div>
+            <div class="stat"><b>4</b><span>motion classes, each mapped to a drive command</span></div>
+          </div>
+        </div>
+        <div class="block">
+          <p class="eyebrow">From muscle to motion</p>
+          <div class="steps">
+            <div class="step"><span class="n">01</span><h5>Sense</h5><p>Three MyoWare 2.0 sensors on the hand, forearm and shoulder read muscle activity.</p></div>
+            <div class="step"><span class="n">02</span><h5>Digitize</h5><p>An Arduino MKR Zero samples the analog signals and streams them to a PC.</p></div>
+            <div class="step"><span class="n">03</span><h5>Classify</h5><p>A support vector machine sorts statistical and frequency-domain features into four motion classes.</p></div>
+            <div class="step"><span class="n">04</span><h5>Drive</h5><p>Each prediction becomes a ROS 2 motion command for the TurtleBot3.</p></div>
+          </div>
+        </div>
+        <div class="block">
+          <p class="eyebrow">In the lab</p>
+          <div class="pair">
+            <figure><img src="img/emg-arena.jpg" width="653" height="704" alt="Ray steering a TurtleBot3 around blue obstacles in a motion capture room by moving his arm"><figcaption class="cap">Steering the TurtleBot3 around obstacles.</figcaption></figure>
+            <figure><img src="img/emg-signal.jpg" width="540" height="385" alt="Ray presenting a plot of the EMG signal over time with each flex period highlighted in red"><figcaption class="cap">A recording with each flex period marked in red.</figcaption>
+              <div style="margin-top:18px">
+                <p class="eyebrow" style="color:var(--muted);font-size:11.5px">Publication</p>
+                <p style="font-size:15px;color:var(--ink);font-weight:600;line-height:1.45">“Integrating TurtleBot, EMG, and AI for Experiential Robotics Learning Among High School and First-Year Students.”</p>
+                <p style="font-size:14px;margin-top:4px">R. Zeng, J. Wang, N. Li. ASEE Annual Conference, 2026. First author.</p>
+                <div class="linkrow"><a class="btn" href="https://nemo.asee.org/public/conferences/374/papers/53088/view">Read the paper</a></div>
+              </div>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- MAGNETIC CLIMBER -->
+    <article class="card" id="magnetic-climber">
+      <figure class="media" data-video="video/climber.mp4">
+        <div class="shots"><img class="cover" src="img/climber.jpg" width="1109" height="961" alt="A black competition robot holding itself off the floor on a blue steel rail, clamped on by a silver aluminum mechanism" style="object-position:50% 62%"></div>
+        <figcaption>The robot holding itself off the floor. My climbing mechanism is the silver aluminum on the left, the only aluminum on the robot.</figcaption>
+      </figure>
+      <div class="bar">
+        <div>
+          <h3>Magnetic climber</h3>
+          <p class="tags">Mechanism design · Fabrication</p>
+        </div>
+        <button class="toggle" type="button" aria-expanded="false" aria-label="Open Magnetic climber details"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="meta" data-detail hidden>
+        <span class="chip">Competition robot</span>
+        <span>2025</span>
+        <span>FIRST Robotics Competition Team 8393</span>
+        <span><b>My role</b> Climbing engineer</span>
+      </div>
+      <div class="body" data-detail hidden>
+        <p class="lead">A mechanism that clamps a 135 lb robot to a smooth steel rail with magnets, climbs 6 ft, comes back down and lets go.</p>
+        <h4>Problem</h4>
+        <p>The robot had to drive up to a vertical steel ladder rail, attach, climb 6 ft carrying its full 135 lb weight, come back down, and detach.</p>
+        <h4>My contribution</h4>
+        <p>I designed the whole mechanism that extends out and latches onto the rail, chose the motor placement, and manufactured all of it myself.</p>
+        <h4>Result</h4>
+        <p>One of only two magnetic climbers among 3,700+ teams. The team qualified for the World Championship three times.</p>
+        <div class="chips"><span class="chip">Fusion 360</span><span class="chip">Manual mill and lathe</span><span class="chip">Magnet arrays</span><span class="chip">Traction rollers</span></div>
+      </div>
+      <div class="extra" data-detail hidden>
+        <div class="block">
+          <div class="stats">
+            <div class="stat"><b>1,200+ lb</b><span>combined rated magnet holding force</span></div>
+            <div class="stat"><b>10</b><span>high-strength magnets in the array</span></div>
+            <div class="stat"><b>6 ft</b><span>vertical climb with a 135 lb robot</span></div>
+            <div class="stat"><b>1 of 2</b><span>magnetic climbers among 3,700+ teams</span></div>
+          </div>
+        </div>
+        <div class="block">
+          <p class="eyebrow">Force diagram</p>
+          <h4>Why it holds</h4>
+          <div class="focus">
+            <div class="diagram">
+              <svg viewBox="0 0 520 360" role="img" aria-label="Force diagram: magnets pull the robot toward a steel rail, the rail pushes back on two rubber rollers, roller grip acts upward and the 135 pound weight acts downward">
+                <defs>
+                  <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1463bd"/></marker>
+                  <marker id="ad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0b2545"/></marker>
+                </defs>
+                <g font-family="Hanken Grotesk, sans-serif" font-size="13" fill="#2c4058">
+                  <rect x="196" y="20" width="18" height="300" rx="2" fill="#9db4cb"/>
+                  <text x="205" y="342" text-anchor="middle" font-style="italic" fill="#5c7089">Steel rail</text>
+                  <rect x="238" y="92" width="232" height="196" rx="12" fill="#fff" stroke="#1463bd" stroke-width="1.5"/>
+                  <text x="354" y="308" text-anchor="middle" fill="#5c7089" font-size="12">Robot, hanging off one side of the rail</text>
+                  <circle cx="230" cy="128" r="15" fill="#5c7089"/><circle cx="230" cy="252" r="15" fill="#5c7089"/>
+                  <rect x="219" y="160" width="26" height="60" rx="3" fill="#e5484d"/>
+                  <!-- forces -->
+                  <line x1="247" y1="128" x2="318" y2="128" stroke="#1463bd" stroke-width="2.2" marker-end="url(#ah)"/>
+                  <text x="326" y="132" fill="#1463bd" font-weight="600">Rail pushes back</text>
+                  <line x1="247" y1="252" x2="318" y2="252" stroke="#1463bd" stroke-width="2.2" marker-end="url(#ah)"/>
+                  <line x1="322" y1="190" x2="251" y2="190" stroke="#1463bd" stroke-width="2.2" marker-end="url(#ah)"/>
+                  <text x="330" y="194" fill="#1463bd" font-weight="600">Magnet pull</text>
+                  <line x1="230" y1="106" x2="230" y2="40" stroke="#1463bd" stroke-width="2.2" marker-end="url(#ah)"/>
+                  <text x="242" y="52" fill="#1463bd" font-weight="600">Roller grip holds the weight</text>
+                  <line x1="440" y1="150" x2="440" y2="238" stroke="#0b2545" stroke-width="2.2" marker-end="url(#ad)"/>
+                  <text x="462" y="264" text-anchor="end" fill="#0b2545" font-weight="700">Weight, 135 lb</text>
+                  <!-- callouts -->
+                  <g text-anchor="end">
+                    <text x="150" y="132">High-friction rubber rollers</text>
+                    <line x1="156" y1="128" x2="213" y2="128" stroke="#5c7089" stroke-width="1"/>
+                    <text x="150" y="186">Array of 10 high-strength</text><text x="150" y="202">magnets</text>
+                    <line x1="156" y1="190" x2="217" y2="190" stroke="#5c7089" stroke-width="1"/>
+                    <text x="150" y="250">Screw-adjusted gap, one</text><text x="150" y="266">sheet of paper wide</text>
+                    <line x1="156" y1="252" x2="188" y2="252" stroke="#5c7089" stroke-width="1"/><line x1="188" y1="252" x2="216" y2="222" stroke="#5c7089" stroke-width="1"/>
+                  </g>
+                </g>
+              </svg>
+            </div>
+            <div class="story">
+              <p><b>Approach.</b> An array of 10 high-strength magnets, rated to hold more than 1,200 lb combined, pulls the robot against the rail. Rubber traction rollers turn that clamping force into grip and drive the robot upward.</p>
+              <p><b>How it holds.</b> The magnets pull the rollers into the rail, and friction at the rollers carries the weight. The robot hangs off one side of the rail, so its weight is constantly trying to torque it off.</p>
+              <p class="fail"><b>What failed first.</b> With the magnets too close to the rail, the robot could climb but could not detach at all.</p>
+              <p class="fix"><b>The fix.</b> I added a screw-based adjuster for the magnet distance and set it so a single sheet of paper just slides between the magnets and the rail.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="section wrap" id="builds" aria-labelledby="h-builds">
+  <div class="sec-head">
+    <div>
+      <p class="eyebrow">Additional work</p>
+      <h2 id="h-builds">Builds and research</h2>
+    </div>
+    <p class="aside">Embedded hardware, simulation, and things I wanted to exist. Photos are on the way, so these have drawings for now.</p>
+  </div>
+
+  <div class="grid three">
+
+    <!-- RADAR -->
+    <article class="card" id="radar-tracker">
+      <figure class="media canvas dark" data-video="video/radar.mp4">
+        <canvas id="radar" role="img" aria-label="Illustration of a radar fan tracking three moving targets on the far side of a wall"></canvas>
+        <span class="tag">Illustration</span>
+      </figure>
+      <div class="bar">
+        <div>
+          <h3>Handheld radar motion tracker</h3>
+          <p class="tags">PCB design · Embedded · FMCW radar</p>
+        </div>
+        <button class="toggle" type="button" aria-expanded="false" aria-label="Open Handheld radar motion tracker details"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="meta" data-detail hidden>
+        <span class="chip">Personal build</span>
+        <span>October 2026 to present</span>
+        <span>Sponsored by the Rice University OEDK</span>
+        <span><b>My role</b> Solo build</span>
+      </div>
+      <div class="body" data-detail hidden>
+        <p class="lead">A battery-powered handheld that tracks up to three moving people through walls and maps them live.</p>
+        <h4>Problem</h4>
+        <p>Show where people are moving on the other side of a wall, on a device small enough to carry and run from a battery.</p>
+        <h4>My contribution</h4>
+        <p>I built the device around an ESP32 and a 24 GHz FMCW radar (LD2450), and designed a custom PCB in KiCad that connects the ESP32, radar, display and battery. The firmware filters clutter by confirming new targets for 400 ms and dropping stationary ghost targets after 5 s.</p>
+        <h4>Result</h4>
+        <p>Assembled and working. It maps targets live on its own screen and on a web page it hosts.</p>
+        <div class="chips"><span class="chip">KiCad</span><span class="chip">ESP32</span><span class="chip">LD2450</span><span class="chip">UART</span><span class="chip">Soldering</span></div>
+      </div>
+    </article>
+
+    <!-- LUNAR TERRAIN -->
+    <article class="card" id="lunar-terrain">
+      <figure class="media canvas light" data-video="video/terrain.mp4">
+        <canvas id="terrain" role="img" aria-label="Illustration of a low-polygon lunar terrain mesh with craters and scattered rocks"></canvas>
+        <span class="tag">Illustration</span>
+        <button class="act" id="reroll" type="button">Randomize terrain</button>
+      </figure>
+      <div class="bar">
+        <div>
+          <h3>Lunar terrain for rover simulation</h3>
+          <p class="tags">Simulation · LiDAR · 3D meshing</p>
+        </div>
+        <button class="toggle" type="button" aria-expanded="false" aria-label="Open Lunar terrain for rover simulation details"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="meta" data-detail hidden>
+        <span class="chip">Research</span>
+        <span>June to September 2026</span>
+        <span>Carnegie Mellon Robotics Institute, AirLab Lunarbotics team</span>
+        <span><b>My role</b> Student researcher</span>
+      </div>
+      <div class="body" data-detail hidden>
+        <p class="lead">Simulation terrain for autonomous rover testing, built from a LiDAR scan of NASA's Lunarbotics arena.</p>
+        <h4>Problem</h4>
+        <p>The raw scan was 2.1 million points, with holes in it and far more detail than a simulator can run. The team needed ground that keeps the real terrain but stays light enough for Gazebo.</p>
+        <h4>My contribution</h4>
+        <p>I turned the point cloud into a surface with Poisson surface reconstruction in MeshLab, then cut the ground mesh down through decimation and hole repair in Blender. I also built randomized arena variants with separately modeled rocks.</p>
+        <h4>Result</h4>
+        <p>A ground mesh of about 50,000 triangles, plus randomized arenas for testing the rover's autonomy in Gazebo.</p>
+        <div class="chips"><span class="chip">MeshLab</span><span class="chip">Blender</span><span class="chip">Gazebo</span><span class="chip">Linux</span><span class="chip">Git</span></div>
+      </div>
+    </article>
+
+    <!-- FRIDGE -->
+    <article class="card" id="peltier-fridge">
+      <figure class="media canvas light" data-video="video/fridge.mp4">
+        <svg class="ill" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Illustration of a Peltier refrigerator: an insulated case with a module in one wall moving heat from the cold inside to the outside">
+          <defs>
+            <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#9db4cb" stroke-width="1.6"/></pattern>
+            <marker id="hb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1463bd"/></marker>
+            <marker id="hr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e5484d"/></marker>
+          </defs>
+          <g font-family="JetBrains Mono, monospace" font-size="10.5" fill="#2c4058" letter-spacing=".04em">
+            <rect x="82" y="52" width="196" height="196" rx="14" fill="url(#hatch)" stroke="#0b2545" stroke-width="1.6"/>
+            <rect x="104" y="74" width="152" height="152" rx="6" fill="#f4f9fd" stroke="#0b2545" stroke-width="1.2"/>
+            <rect x="254" y="120" width="13" height="60" fill="#55b4ff"/><rect x="267" y="120" width="13" height="60" fill="#e5484d"/>
+            <rect x="254" y="120" width="26" height="60" fill="none" stroke="#0b2545" stroke-width="1.2"/>
+            <g class="flow" stroke="#1463bd" stroke-width="1.8" fill="none" marker-end="url(#hb)"><path d="M150 118 C180 118 210 132 244 140"/><path d="M146 150 L244 150"/><path d="M150 182 C180 182 210 168 244 160"/></g>
+            <g class="flow" stroke="#e5484d" stroke-width="1.8" fill="none" marker-end="url(#hr)"><path d="M290 136 C312 130 328 120 346 108"/><path d="M290 150 L352 150"/><path d="M290 164 C312 170 328 180 346 192"/></g>
+            <text x="118" y="98">COLD SIDE</text>
+            <text x="300" y="98" fill="#c2333a">HEAT OUT</text>
+            <text x="180" y="268" text-anchor="middle">INSULATED CASE</text>
+            <text x="292" y="226">PELTIER MODULE</text><line x1="274" y1="184" x2="296" y2="214" stroke="#5c7089" stroke-width="1"/>
+          </g>
+        </svg>
+        <span class="tag">Illustration</span>
+      </figure>
+      <div class="bar">
+        <div>
+          <h3>Solid-state refrigerator</h3>
+          <p class="tags">Thermal design · CAD · 3D printing</p>
+        </div>
+        <button class="toggle" type="button" aria-expanded="false" aria-label="Open Solid-state refrigerator details"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="meta" data-detail hidden>
+        <span class="chip">Personal build</span>
+        <span>October 2026 to present</span>
+        <span>Sponsored by the Rice University OEDK and the Rice Lilie Lab</span>
+        <span><b>My role</b> Solo build</span>
+      </div>
+      <div class="body" data-detail hidden>
+        <p class="lead">A refrigerator built from scratch around a Peltier module, with no compressor and no moving refrigerant.</p>
+        <h4>Problem</h4>
+        <p>Build a working fridge without starting from an off-the-shelf enclosure or cooling system.</p>
+        <h4>My contribution</h4>
+        <p>I modeled the insulated case in Fusion 360, 3D-printed it, and built the rest of the fridge myself.</p>
+        <h4>Result</h4>
+        <p>A self-built, solid-state fridge, funded by two Rice programs.</p>
+        <div class="chips"><span class="chip">Fusion 360</span><span class="chip">3D printing</span><span class="chip">Peltier cooling</span></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+<style>
+.flow path{stroke-dasharray:5 5;animation:flow 1.1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-10}}
+</style>
+
+<style>
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px 20px}
+.tool h3{font-size:18px;font-weight:800;margin-bottom:12px}
+.tool .chips{margin-top:0}
+@media (max-width:860px){.tools{grid-template-columns:1fr}}
+</style>
+<section class="section wrap" id="tools" aria-labelledby="h-tools">
+  <div class="sec-head">
+    <div>
+      <p class="eyebrow">Hands-on</p>
+      <h2 id="h-tools">Shop and bench</h2>
+    </div>
+    <p class="aside">What I use to get from a sketch to a working machine.</p>
+  </div>
+  <div class="tools">
+    <div class="tool"><h3>Mechanical</h3><div class="chips"><span class="chip">Fusion 360</span><span class="chip">Mechanism design</span><span class="chip">CNC machining</span><span class="chip">Manual mill and lathe</span><span class="chip">Laser cutting</span><span class="chip">3D printing</span></div></div>
+    <div class="tool"><h3>Electrical</h3><div class="chips"><span class="chip">KiCad PCB design</span><span class="chip">Soldering</span><span class="chip">Oscilloscope</span><span class="chip">Multimeter</span><span class="chip">Schematics</span><span class="chip">ESP32</span><span class="chip">Arduino</span><span class="chip">FMCW radar</span><span class="chip">EMG</span><span class="chip">UART</span></div></div>
+    <div class="tool"><h3>Software</h3><div class="chips"><span class="chip">Python</span><span class="chip">Signal processing</span><span class="chip">SVM</span><span class="chip">ROS 2</span><span class="chip">Linux</span><span class="chip">Gazebo</span><span class="chip">MeshLab</span><span class="chip">Blender</span><span class="chip">Git</span></div></div>
+  </div>
+</section>
+
+<style>
+.list h3{font-size:21px;font-weight:800;letter-spacing:-.01em;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.list h3:not(:first-child){margin-top:38px}
+.row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 28px;padding:24px 0;border-bottom:1px solid var(--line)}
+.row .k b{display:block;font-size:14px;color:var(--ink);font-weight:700}
+.row .k span{display:block;font-size:13.5px;color:var(--muted);margin-top:4px}
+.row h4{font-size:17px;font-weight:700;line-height:1.4}
+.row p{font-size:14.5px;margin-top:6px;max-width:44em}
+.row p b{color:var(--ink)}
+@media (max-width:700px){.row{grid-template-columns:1fr}}
+</style>
+<section class="section wrap list" id="outputs" aria-labelledby="h-outputs">
+  <div class="sec-head">
+    <div>
+      <p class="eyebrow">Paper and results</p>
+      <h2 id="h-outputs">Publication and recognition</h2>
+    </div>
+    <p class="aside">One peer-reviewed paper first, then competition results and awards.</p>
+  </div>
+
+  <h3>Publication</h3>
+  <div class="row">
+    <div class="k"><b>ASEE Annual Conference · 2026</b><span>First author</span></div>
+    <div>
+      <h4>Integrating TurtleBot, EMG, and AI for Experiential Robotics Learning Among High School and First-Year Students</h4>
+      <p><b>Ray Zeng</b>, J. Wang, Na Li</p>
+      <div class="linkrow"><a class="btn" href="https://nemo.asee.org/public/conferences/374/papers/53088/view">Paper</a><a class="btn" href="#emg-armband">See project</a></div>
+    </div>
+  </div>
+
+  <h3>Competition and awards</h3>
+  <div class="row">
+    <div class="k"><b>FIRST Tech Challenge</b><span>Team 22312 · Captain</span></div>
+    <div>
+      <h4>Pennsylvania State Champion</h4>
+      <p>Highest score in the world at the time, set at that championship. #26 highest average score of 8,000+ teams (top 0.3%), and 1 of 40 teams worldwide invited to the Maryland Tech Invitational.</p>
+      <div class="linkrow"><a class="btn" href="#brobert">See project</a></div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="k"><b>FIRST Robotics Competition</b><span>Team 8393 · Climbing engineer</span></div>
+    <div>
+      <h4>Three-time World Championship qualifier</h4>
+      <p>Designed and fabricated one of only two magnetic climbing mechanisms among 3,700+ teams.</p>
+      <div class="linkrow"><a class="btn" href="#magnetic-climber">See project</a></div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="k"><b>Academic</b><span>Awards</span></div>
+    <div>
+      <h4>National Merit Finalist and Presidential Scholar Candidate</h4>
+      <p>One of 170 Presidential Scholar candidates out of 130,000 students in Pennsylvania. Also admitted to Y Combinator Startup School (5% admit).</p>
+    </div>
+  </div>
+  <div class="row">
+    <div class="k"><b>Outside the shop</b><span>Volleyball and mentoring</span></div>
+    <div>
+      <h4>Pennsylvania State Champion, varsity boys volleyball</h4>
+      <p>BrainSTEM Robotics volunteer: mentored 33 students at robotics camps, taught 200+, and refereed for 500+ FIRST LEGO League students.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<style>
+.foot{margin-top:56px;background:var(--ink);border-top:3px solid var(--sky);color:#c9d8ea;font-size:14px}
+.foot .wrap{display:grid;grid-template-columns:1fr auto 1fr;gap:18px 30px;align-items:center;padding-top:40px;padding-bottom:44px}
+.foot .name{color:#fff;font-size:17px;font-weight:700;text-decoration:none;display:block}
+.foot nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+.foot nav a{color:#fff;font-weight:600;text-decoration:none}
+.foot nav a:hover{text-decoration:underline}
+.foot .r{text-align:right}
+.foot .mail{font:500 12.5px/1.6 var(--mono);color:#9fc4ea;display:block}
+@media (max-width:760px){.foot .wrap{grid-template-columns:1fr}.foot .r{text-align:left}}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <div><a class="name" href="#brobert">Ray Zeng</a><span>Mechanisms · Embedded hardware · Robotics</span></div>
+    <nav aria-label="Footer links">
+      <a href="mailto:rcz1@rice.edu">Email</a>
+      <a href="https://www.linkedin.com/in/ray-chen-zeng-45b121378">LinkedIn</a>
+      <a href="https://nemo.asee.org/public/conferences/374/papers/53088/view">Paper</a>
+      <a href="https://drive.google.com/file/d/1LkPv4Vf-ANr7WqdJXMcBG3RsPQRy8uXK/view">Portfolio PDF</a>
+    </nav>
+    <div class="r"><span class="mail">rcz1@rice.edu</span>© 2026 Ray Zeng</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var INK='#0b2545', LINE='#d2dfec';
+
+  /* ---------- project cards: open in place ---------- */
+  var cards = [].slice.call(document.querySelectorAll('.card'));
+  function setOpen(card, open, scroll){
+    var btn = card.querySelector('.toggle'), name = card.querySelector('h3').textContent;
+    card.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', (open ? 'Close ' : 'Open ') + name + ' details');
+    [].forEach.call(card.querySelectorAll('[data-detail]'), function(el){ el.hidden = !open; });
+    window.dispatchEvent(new Event('resize'));
+    if (open && scroll) requestAnimationFrame(function(){ card.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'}); });
+  }
+  cards.forEach(function(card){
+    card.querySelector('.toggle').addEventListener('click', function(e){
+      e.stopPropagation();
+      setOpen(card, !card.classList.contains('open'), true);
+    });
+    card.addEventListener('click', function(e){
+      if (card.classList.contains('open') || e.target.closest('a,button')) return;
+      setOpen(card, true, true);
+    });
+  });
+  function fromHash(){
+    var id = location.hash.slice(1), card = id && document.getElementById(id);
+    if (card && card.classList.contains('card')) setOpen(card, true, true);
+  }
+  window.addEventListener('hashchange', fromHash);
+  [].forEach.call(document.querySelectorAll('a[href^="#"]'), function(a){
+    a.addEventListener('click', function(){
+      var card = document.getElementById(a.getAttribute('href').slice(1));
+      if (card && card.classList.contains('card')) setOpen(card, true, true);
+    });
+  });
+  if (location.hash) fromHash();
+
+  /* ---------- looping project clips ----------
+     Each [data-video] slot keeps its still image until the named file exists in /video.
+     Clips are muted, loop, and only play while they are on screen. */
+  [].forEach.call(document.querySelectorAll('[data-video]'), function(slot){
+    var v = document.createElement('video');
+    v.className = 'clip'; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'metadata';
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-label', 'Looping video clip');
+    if (reduce) v.controls = true;
+    v.addEventListener('error', function(){ v.remove(); });
+    v.addEventListener('loadeddata', function(){
+      slot.classList.add('has-video');
+      if (reduce || !('IntersectionObserver' in window)) { if (!reduce) v.play().catch(function(){}); return; }
+      new IntersectionObserver(function(es){
+        if (es[0].isIntersecting) v.play().catch(function(){}); else v.pause();
+      }, {threshold: 0.2}).observe(v);
+    });
+    var still = slot.querySelector('img'); if (still) v.poster = still.getAttribute('src');
+    v.src = slot.getAttribute('data-video');
+    slot.insertBefore(v, slot.firstChild);
+  });
+
+  /* ---------- shared canvas helpers ---------- */
+  function fit(cv){
+    var r = cv.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
+    var w = Math.max(1, Math.round(r.width)), h = Math.max(1, Math.round(r.height));
+    if (cv.width !== w * d || cv.height !== h * d){ cv.width = w * d; cv.height = h * d; }
+    var ctx = cv.getContext('2d'); ctx.setTransform(d, 0, 0, d, 0, 0);
+    return {ctx: ctx, w: w, h: h};
+  }
+  function loop(cv, draw){            /* runs only while on screen; one static frame if motion is reduced */
+    var raf = 0, on = false;
+    function tick(t){ draw(t); raf = requestAnimationFrame(tick); }
+    function start(){ if (!on && !reduce){ on = true; raf = requestAnimationFrame(tick); } }
+    function stop(){ on = false; cancelAnimationFrame(raf); }
+    draw(0);
+    if (reduce) { window.addEventListener('resize', function(){ draw(0); }); return; }
+    if ('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){ es[0].isIntersecting ? start() : stop(); }).observe(cv);
+    } else start();
+  }
+
+  /* ---------- hero: simulated EMG trace ---------- */
+  (function(){
+    var cv = document.getElementById('emg'), btn = document.getElementById('flexbtn');
+    if (!cv) return;
+    var vals = [], flex = [], hold = false, n = 200, env = 0, STEP = 2;
+    function spike(){ return (Math.random() + Math.random() + Math.random() - 1.5) / 1.5; }
+    function next(){
+      n++;
+      var auto = (n % 430) > 310;
+      env += (((hold || auto) ? 1 : 0) - env) * 0.14;
+      vals.push(spike() * (0.06 + 0.92 * env));
+      flex.push(env > 0.3 ? 1 : 0);
+    }
+    function draw(){
+      var f = fit(cv), ctx = f.ctx, W = f.w, H = f.h, need = Math.ceil(W / STEP) + 2, i, s = -1;
+      while (vals.length < need) next();
+      if (!reduce) next();
+      if (vals.length > need){ vals.splice(0, vals.length - need); flex.splice(0, flex.length - need); }
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = 'rgba(229,72,77,.14)';
+      for (i = 0; i <= vals.length; i++){
+        if (flex[i] && s < 0) s = i;
+        if ((!flex[i] || i === vals.length) && s >= 0){ ctx.fillRect(s * STEP, 0, (i - s) * STEP, H); s = -1; }
+      }
+      ctx.strokeStyle = LINE; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(0, H / 2 + .5); ctx.lineTo(W, H / 2 + .5); ctx.stroke();
+      ctx.strokeStyle = INK; ctx.lineWidth = 1.2; ctx.lineJoin = 'round';
+      ctx.beginPath();
+      for (i = 0; i < vals.length; i++){ var y = H / 2 - vals[i] * H * 0.47; i ? ctx.lineTo(i * STEP, y) : ctx.moveTo(0, y); }
+      ctx.stroke();
+    }
+    function set(v){ hold = v; btn.classList.toggle('on', v); }
+    [cv, btn].forEach(function(el){ el.addEventListener('pointerdown', function(e){ e.preventDefault(); set(true); }); });
+    ['pointerup', 'pointercancel', 'blur'].forEach(function(ev){ window.addEventListener(ev, function(){ set(false); }); });
+    btn.addEventListener('keydown', function(e){ if (e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); set(true); } });
+    btn.addEventListener('keyup', function(){ set(false); });
+    loop(cv, draw);
+  })();
+
+  /* ---------- radar illustration ---------- */
+  (function(){
+    var cv = document.getElementById('radar'); if (!cv) return;
+    var trails = [[], [], []], HALF = Math.PI / 3;
+    function draw(t){
+      var f = fit(cv), ctx = f.ctx, W = f.w, H = f.h, s = (t || 0) / 1000;
+      var ox = W / 2, oy = H * 0.9, R = Math.min(H * 0.74, (W * 0.46) / Math.sin(HALF)), i, a;
+      ctx.clearRect(0, 0, W, H);
+      ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(130,190,250,.3)';
+      for (i = 1; i <= 3; i++){ ctx.beginPath(); ctx.arc(ox, oy, R * i / 3, -Math.PI / 2 - HALF, -Math.PI / 2 + HALF); ctx.stroke(); }
+      for (i = -2; i <= 2; i++){ a = -Math.PI / 2 + i * HALF / 2; ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox + Math.cos(a) * R, oy + Math.sin(a) * R); ctx.stroke(); }
+      /* outgoing chirp */
+      var p = (s * 0.45) % 1;
+      ctx.strokeStyle = 'rgba(120,200,255,' + (0.5 * (1 - p)).toFixed(3) + ')'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(ox, oy, R * p, -Math.PI / 2 - HALF, -Math.PI / 2 + HALF); ctx.stroke();
+      /* the wall */
+      var wy = oy - R * 0.36, wx = Math.tan(HALF) * R * 0.36 + 18;
+      ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 3; ctx.setLineDash([14, 5]);
+      ctx.beginPath(); ctx.moveTo(ox - wx, wy); ctx.lineTo(ox + wx, wy); ctx.stroke(); ctx.setLineDash([]);
+      ctx.font = '600 10px "JetBrains Mono", monospace'; ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.textAlign = 'left';
+      ctx.fillText('WALL', ox - wx, wy - 7);
+      /* device */
+      ctx.fillStyle = '#55b4ff'; ctx.beginPath(); ctx.arc(ox, oy, 4.5, 0, 7); ctx.fill();
+      /* three targets behind the wall */
+      var T = [
+        [0.72 + 0.16 * Math.sin(s * 0.5), 0.55 * Math.sin(s * 0.31 + 1)],
+        [0.62 + 0.12 * Math.cos(s * 0.37 + 2), -0.5 + 0.35 * Math.sin(s * 0.23)],
+        [0.86 + 0.08 * Math.sin(s * 0.6 + 4), 0.45 + 0.3 * Math.cos(s * 0.27 + 1)]
+      ];
+      T.forEach(function(tg, k){
+        var ang = -Math.PI / 2 + tg[1] * HALF * 0.92, x = ox + Math.cos(ang) * R * tg[0], y = oy + Math.sin(ang) * R * tg[0], tr = trails[k], j;
+        if (!reduce){ tr.push([tg[0], ang]); if (tr.length > 46) tr.shift(); }
+        for (j = 0; j < tr.length; j++){
+          ctx.fillStyle = 'rgba(120,200,255,' + (0.32 * j / tr.length).toFixed(3) + ')';
+          ctx.beginPath(); ctx.arc(ox + Math.cos(tr[j][1]) * R * tr[j][0], oy + Math.sin(tr[j][1]) * R * tr[j][0], 1.6, 0, 7); ctx.fill();
+        }
+        ctx.fillStyle = 'rgba(120,200,255,.22)'; ctx.beginPath(); ctx.arc(x, y, 10 + 2 * Math.sin(s * 3 + k), 0, 7); ctx.fill();
+        ctx.fillStyle = '#eaf6ff'; ctx.beginPath(); ctx.arc(x, y, 4, 0, 7); ctx.fill();
+        ctx.fillStyle = 'rgba(210,235,255,.9)'; ctx.fillText('T' + (k + 1), x + 9, y - 8);
+      });
+    }
+    loop(cv, draw);
+  })();
+
+  /* ---------- low-poly lunar terrain illustration ---------- */
+  (function(){
+    var cv = document.getElementById('terrain'), btn = document.getElementById('reroll'); if (!cv) return;
+    var NX = 30, NY = 18, seed = 7, cur = null, from = null, to = null, rocks = [], t0 = 0;
+    function rng(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+    function build(sd){
+      var r = rng(sd), ph = [r() * 6, r() * 6, r() * 6, r() * 6], cr = [], i, j, k, h = [];
+      for (k = 0; k < 5; k++) cr.push([0.1 + r() * 0.8, 0.12 + r() * 0.8, 0.07 + r() * 0.09, 0.5 + r() * 0.5]);
+      for (j = 0; j <= NY; j++) for (i = 0; i <= NX; i++){
+        var u = i / NX, v = j / NY;
+        var z = 0.16 * Math.sin(u * 5.1 + ph[0]) * Math.cos(v * 4.3 + ph[1]) + 0.09 * Math.sin(u * 11 + ph[2] + v * 7) + 0.05 * Math.cos(v * 15 + ph[3] + u * 4) + (r() - 0.5) * 0.07;
+        for (k = 0; k < cr.length; k++){
+          var d = Math.hypot((u - cr[k][0]) * 1.5, v - cr[k][1]) / cr[k][2];
+          if (d < 1.6) z += cr[k][3] * (-0.5 * Math.exp(-d * d * 2.2) + 0.16 * Math.exp(-Math.pow((d - 1) * 3.2, 2)));
+        }
+        h.push(z);
+      }
+      var rk = []; for (k = 0; k < 11; k++) rk.push([0.05 + r() * 0.9, 0.05 + r() * 0.9, 0.5 + r() * 0.8, r() * 6]);
+      return {h: h, rocks: rk};
+    }
+    function draw(now){
+      var f = fit(cv), ctx = f.ctx, W = f.w, H = f.h, i, j, k = 1;
+      if (from){ k = Math.min(1, (now - t0) / 650); k = k * k * (3 - 2 * k); for (i = 0; i < cur.length; i++) cur[i] = from[i] + (to[i] - from[i]) * k; if (k === 1) from = null; }
+      function P(i, j){
+        var u = i / NX, v = j / NY, z = cur[j * (NX + 1) + i], pv = 1 - Math.pow(1 - v, 1.25);
+        return [W / 2 + (u - 0.5) * W * (1.24 - 0.42 * pv), H * 1.0 - pv * H * 0.7 - z * H * 0.24 * (1 - 0.4 * pv), z];
+      }
+      ctx.clearRect(0, 0, W, H);
+      ctx.lineWidth = 0.6; ctx.lineJoin = 'round';
+      function tri(a, b, c){
+        var sl = ((b[2] + c[2]) / 2 - a[2]) * 3.2 + (a[1] - (b[1] + c[1]) / 2) / H * 0.6;
+        var s = Math.max(0, Math.min(1, 0.6 + sl));
+        var R = Math.round(150 + 96 * s), G = Math.round(176 + 74 * s), B = Math.round(204 + 50 * s);
+        ctx.fillStyle = 'rgb(' + R + ',' + G + ',' + B + ')'; ctx.strokeStyle = 'rgba(11,37,69,.24)';
+        ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(c[0], c[1]); ctx.closePath(); ctx.fill(); ctx.stroke();
+      }
+      for (j = NY - 1; j >= 0; j--){
+        for (i = 0; i < NX; i++){
+          var a = P(i, j), b = P(i + 1, j), c = P(i + 1, j + 1), d = P(i, j + 1);
+          if ((i + j) % 2){ tri(d, a, b); tri(d, b, c); } else { tri(d, a, c); tri(a, b, c); }
+        }
+        rocks.forEach(function(rk){
+          if (Math.floor(rk[1] * NY) !== j) return;
+          var p = P(Math.round(rk[0] * NX), j), sz = (5 + 7 * rk[2]) * (1 - 0.5 * rk[1]) * W / 420, q;
+          ctx.fillStyle = 'rgba(11,37,69,.82)';
+          ctx.beginPath();
+          for (q = 0; q < 6; q++){ var an = rk[3] + q * 1.047, rr = sz * (0.7 + 0.3 * Math.sin(q * 2.3 + rk[3])); q ? ctx.lineTo(p[0] + Math.cos(an) * rr, p[1] - sz * 0.5 + Math.sin(an) * rr * 0.7) : ctx.moveTo(p[0] + Math.cos(an) * rr, p[1] - sz * 0.5 + Math.sin(an) * rr * 0.7); }
+          ctx.closePath(); ctx.fill();
+        });
+      }
+      if (from) requestAnimationFrame(draw);
+    }
+    var first = build(seed); cur = first.h.slice(); rocks = first.rocks;
+    draw(0);
+    window.addEventListener('resize', function(){ if (!from) draw(0); });
+    if ('ResizeObserver' in window) new ResizeObserver(function(){ if (!from) draw(0); }).observe(cv);
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      var nb = build(++seed * 13 + 1); rocks = nb.rocks;
+      if (reduce){ cur = nb.h.slice(); draw(0); return; }
+      from = cur.slice(); to = nb.h; t0 = performance.now(); requestAnimationFrame(draw);
+    });
+  })();
+
+})();
+</script>
+</body>
+</html>

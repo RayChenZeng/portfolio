@@ -84,16 +84,8 @@ button{font-family:inherit}
 .card:not(.open){cursor:pointer}
 .card:not(.open):hover{border-color:var(--blue);box-shadow:0 6px 22px rgba(11,37,69,.1)}
 .card:not(.open) .stats{display:none}
-/* Brobert leads at full width, with its portrait clip shown whole beside the text. The radar closes the grid the same way. */
-.card.wide:not(.open){grid-column:1/-1;grid-template-areas:"media face";grid-template-columns:minmax(0,.72fr) minmax(0,1fr);grid-template-rows:auto}
-.card.wide:not(.open) .media{aspect-ratio:4/5}
-.card.wide.land:not(.open){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.card.wide.land:not(.open) .media{aspect-ratio:4/3}
-.card.wide:not(.open) .face{padding:28px 30px}
-.card.wide:not(.open) .face h3{font-size:clamp(28px,3.4vw,38px)}
-.card.wide:not(.open) .sum{font-size:17px}
-.card.wide.land:not(.open) .face h3{font-size:27px}
-.card.wide:not(.open) .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+/* the first row gets square pictures, so Brobert's portrait clip shows the lift reaching the basket */
+.card.tall:not(.open) .media{aspect-ratio:1}
 #radar-tracker{order:1}   /* the one build that still has a drawing goes last */
 .media{grid-area:media;position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--tint);min-width:0}
 .media img.cover{width:100%;height:100%;object-fit:cover}
@@ -272,8 +264,6 @@ button{font-family:inherit}
 }
 @media (max-width:860px){
   .grid{grid-template-columns:1fr}
-  .card.wide:not(.open),.card.wide.land:not(.open){grid-template-areas:"media" "face";grid-template-columns:minmax(0,1fr)}
-  .card.wide:not(.open) .face{padding:20px 20px 22px}
   .card.open{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"media" "face" "body" "extra";padding:16px 16px 22px}
   .card.open .media{margin-bottom:18px}
   .focus,.subs,.trio,.press,.off,.off3{grid-template-columns:1fr}
@@ -351,7 +341,7 @@ button{font-family:inherit}
   <div class="grid">
 
     <!-- BROBERT -->
-    <article class="card wide" id="brobert">
+    <article class="card tall" id="brobert">
       <figure class="media" data-video="video/brobert.mp4" data-poster="video/brobert.jpg" data-keep-stills data-caption="Two full scoring cycles in real time: collect from the pile, drive back, lift and score. Beside it, the full CAD and the collector reaching into samples.">
         <div class="shots duo">
           <div class="bp blueprint"><img class="cover" src="img/brobert-cad.jpg" width="500" height="544" alt="Full CAD model of Brobert, a compact yellow and black competition robot with number plate 22312"></div>
@@ -430,7 +420,7 @@ button{font-family:inherit}
     </article>
 
     <!-- EMG ARMBAND -->
-    <article class="card" id="emg-armband">
+    <article class="card tall" id="emg-armband">
       <figure class="media" data-video="video/emg-course.mp4" data-poster="video/emg-course.jpg" data-caption="My final demonstration at Harvard, sped up: steering the TurtleBot3 through an obstacle course I designed, using only the muscles in my arm.">
         <div class="shots"><img class="cover" src="img/emg-arm.jpg" width="942" height="660" alt="Ray wearing surface EMG sensors on his shoulder and forearm, wired to an Arduino strapped to his arm" style="object-position:50% 38%"></div>
         <figcaption>Surface EMG sensors and the Arduino mounted on my arm.</figcaption>
@@ -575,7 +565,7 @@ button{font-family:inherit}
 
 
     <!-- RADAR -->
-    <article class="card wide land" id="radar-tracker">
+    <article class="card" id="radar-tracker">
       <figure class="media canvas dark" data-video="video/radar.mp4">
         <canvas id="radar" role="img" aria-label="Illustration of a radar fan tracking three moving targets on the far side of a wall"></canvas>
         <span class="tag">Illustration</span>
